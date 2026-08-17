@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fair Haven Schools | Chingola, Zambia</title>
+  <meta name="description" content="Fair Haven Schools in Chingola, Zambia — Nursery School and Upper School campuses.">
+  <style>
+    :root{
+      --navy:#12345b;
+      --blue:#1f6fb2;
+      --sky:#eaf5ff;
+      --gold:#f5b72b;
+      --cream:#fffaf0;
+      --ink:#18324a;
+      --muted:#66788a;
+      --white:#fff;
+      --shadow:0 14px 35px rgba(18,52,91,.12);
+      --radius:20px;
+    }
+    *{box-sizing:border-box;margin:0;padding:0}
+    html{scroll-behavior:smooth}
+    body{font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
+    a{text-decoration:none;color:inherit}
+    .container{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.96);border-bottom:1px solid #e9eef3;backdrop-filter:blur(10px)}
+    .nav{height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--navy);font-size:1.15rem}
+    .logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(135deg,var(--navy),var(--blue));color:#fff;display:grid;place-items:center;font-weight:900}
+    nav{display:flex;gap:26px;align-items:center}
+    nav a{font-weight:700;color:#4d6073}
+    nav a:hover{color:var(--blue)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 19px;border-radius:12px;font-weight:800;border:2px solid transparent;transition:.2s}
+    .btn-primary{background:var(--gold);color:#17283b}
+    .btn-primary:hover{transform:translateY(-2px)}
+    .btn-outline{border-color:#d5e2ee;color:var(--navy);background:#fff}
+    .hero{background:linear-gradient(135deg,#eff8ff 0%,#fffaf0 100%);padding:88px 0 80px;overflow:hidden}
+    .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:55px;align-items:center}
+    .eyebrow{display:inline-block;background:#dceeff;color:var(--blue);padding:7px 12px;border-radius:99px;font-weight:800;font-size:.85rem;margin-bottom:17px}
+    h1{font-size:clamp(2.5rem,6vw,4.6rem);line-height:1.02;color:var(--navy);letter-spacing:-2px;margin-bottom:20px}
+    .hero p{font-size:1.12rem;color:var(--muted);max-width:650px;margin-bottom:28px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap}
+    .hero-card{background:linear-gradient(150deg,var(--navy),var(--blue));color:#fff;border-radius:30px;padding:34px;box-shadow:var(--shadow);position:relative}
+    .hero-card:after{content:"";position:absolute;width:130px;height:130px;border-radius:50%;background:rgba(245,183,43,.2);right:-30px;top:-30px}
+    .hero-card h2{font-size:1.7rem;margin-bottom:8px}
+    .hero-card p{color:#dcecff;margin:0 0 22px;font-size:1rem}
+    .stat-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .stat{background:rgba(255,255,255,.11);padding:16px;border-radius:15px}
+    .stat strong{display:block;font-size:1.35rem;color:var(--gold)}
+    section{padding:78px 0}
+    .section-head{text-align:center;max-width:700px;margin:0 auto 40px}
+    .section-head h2{font-size:2.3rem;color:var(--navy);margin-bottom:9px}
+    .section-head p{color:var(--muted)}
+    .campuses{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .card{background:#fff;border:1px solid #e8eef4;border-radius:var(--radius);padding:30px;box-shadow:var(--shadow)}
+    .campus-icon{width:56px;height:56px;border-radius:16px;background:var(--sky);display:grid;place-items:center;font-size:1.5rem;margin-bottom:18px}
+    .card h3{font-size:1.45rem;color:var(--navy);margin-bottom:7px}
+    .type{color:var(--blue);font-weight:800;font-size:.9rem;margin-bottom:16px}
+    .details{list-style:none;display:grid;gap:12px;color:#53677a;margin:20px 0 25px}
+    .details li{display:flex;gap:10px}
+    .details b{color:var(--ink)}
+    .hours{background:var(--cream);border-radius:14px;padding:14px 16px;margin-bottom:20px}
+    .feedback{background:#f7fbff;border-left:4px solid var(--blue);padding:15px;border-radius:10px;color:#4f6478;font-size:.95rem}
+    .about{background:#f7fafc}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:stretch}
+    .feature{padding:28px;background:#fff;border-radius:18px;border:1px solid #e7edf3}
+    .feature h3{color:var(--navy);margin-bottom:7px}
+    .cta{background:var(--navy);color:#fff;border-radius:28px;padding:48px;display:flex;align-items:center;justify-content:space-between;gap:30px}
+    .cta h2{font-size:2.1rem;margin-bottom:8px}
+    .cta p{color:#d7e5f3}
+    footer{background:#0c2643;color:#c9d8e6;padding:35px 0}
+    .footer-grid{display:flex;justify-content:space-between;gap:25px;flex-wrap:wrap}
+    .footer-brand{font-weight:800;color:#fff}
+    .small{font-size:.9rem;color:#9eb2c5;margin-top:5px}
+    @media(max-width:800px){
+      nav{display:none}
+      .hero-grid,.campuses,.about-grid{grid-template-columns:1fr}
+      .hero{padding-top:60px}
+      .cta{padding:32px;flex-direction:column;align-items:flex-start}
+    }
+  
+    .gallery{display:grid;grid-template-columns:1.35fr .65fr;gap:16px}
+    .gallery-box{min-height:220px;border-radius:20px;overflow:hidden;position:relative;background:linear-gradient(135deg,#dff1ff,#fff5d9);display:flex;align-items:flex-end;padding:24px}
+    .gallery-box.large{min-height:455px}
+    .gallery-box:nth-child(2){background:linear-gradient(135deg,#eef8ff,#dcecff)}
+    .gallery-box:nth-child(3){background:linear-gradient(135deg,#fff9e8,#ffe9ad)}
+    .gallery-box:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 25% 25%,rgba(255,255,255,.9),transparent 35%)}
+    .gallery-label{position:relative;background:rgba(255,255,255,.9);padding:11px 15px;border-radius:12px;font-weight:800;color:var(--navy)}
+    .admissions{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+    .step{display:flex;gap:15px;align-items:flex-start;padding:20px;border:1px solid #e6edf3;border-radius:16px;background:#fff}
+    .step-num{min-width:38px;height:38px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:900}
+    .map-btn{margin-top:8px}
+    .notice{margin-top:18px;padding:14px 16px;background:#fff6dc;border-radius:12px;color:#705b24;font-size:.92rem}
+    @media(max-width:800px){.gallery,.admissions{grid-template-columns:1fr}.gallery-box.large{min-height:280px}}
+
+    .real-gallery{display:grid;grid-template-columns:1.2fr .8fr .8fr;grid-template-rows:260px 260px;gap:14px}
+    .real-gallery figure{margin:0;border-radius:20px;overflow:hidden;position:relative;background:#ddd}
+    .real-gallery figure:first-child{grid-row:span 2}
+    .real-gallery img{width:100%;height:100%;object-fit:cover;display:block}
+    .real-gallery figcaption{position:absolute;left:14px;bottom:14px;background:rgba(255,255,255,.92);padding:8px 12px;border-radius:10px;font-weight:800;color:var(--navy)}
+    .brand-logo-img{width:52px;height:52px;object-fit:contain;border-radius:10px;background:#fff}
+    .hero-photo{margin-top:28px;border-radius:20px;overflow:hidden;box-shadow:var(--shadow);max-height:340px}
+    .hero-photo img{width:100%;height:340px;object-fit:cover;display:block}
+    @media(max-width:800px){.real-gallery{grid-template-columns:1fr 1fr;grid-template-rows:220px 220px}.real-gallery figure:first-child{grid-row:span 1;grid-column:span 2}.hero-photo img{height:240px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="brand" href="#home"><img class="brand-logo-img" src="logo.jpeg" alt="Fair Haven School logo"><span>Fair Haven Schools</span></a>
+    <nav>
+      <a href="#home">Home</a>
+      <a href="#campuses">Campuses</a>
+      <a href="#about">About</a>
+      <a href="#admissions">Admissions</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-primary" href="#contact">Contact Us</a>
+  </div>
+</header>
+
+<main id="home">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">Quality Education • Chingola, Zambia</span>
+        <h1>Growing bright minds for a brighter future.</h1>
+        <p>Welcome to Fair Haven Schools, serving families in Chingola through our Nursery School and Upper School campuses.</p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#campuses">Explore Our Campuses</a>
+          <a class="btn btn-outline" href="#contact">Get in Touch</a>
+        </div>
+        <div class="hero-photo">
+          <img src="school-community.jpeg" alt="Fair Haven School community">
+        </div>
+      </div>
+      <div class="hero-card">
+        <h2>Fair Haven Schools</h2>
+        <p>Two campuses. One commitment to creating a positive learning environment for children in Chingola.</p>
+        <div class="stat-row">
+          <div class="stat"><strong>2</strong><span>Campuses</span></div>
+          <div class="stat"><strong>7AM–5PM</strong><span>Mon–Fri</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="campuses">
+    <div class="container">
+      <div class="section-head">
+        <h2>Our Campuses</h2>
+        <p>Choose the Fair Haven campus that best matches your child's educational stage.</p>
+      </div>
+      <div class="campuses">
+        <article class="card">
+          <div class="campus-icon">🌱</div>
+          <h3>Fair Haven Nursery School</h3>
+          <div class="type">Nursery School</div>
+          <p>A welcoming early-learning environment with a strong focus on learning, creativity and positive development.</p>
+          <ul class="details">
+            <li>📍 <span><b>Address:</b> 12th Street, Chingola</span></li>
+            <li>📞 <span><b>Phone:</b> <a href="tel:+260760934343">+260 76 0934343</a></span></li>
+          </ul>
+          <div class="hours"><b>Opening Hours</b><br>Monday–Friday, 7:00 AM–5:00 PM<br>Closed on weekends</div>
+          <a class="btn btn-outline map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Fair+Haven+Nursery+School+12th+Street+Chingola">📍 Open in Maps</a>
+          <div class="feedback"><b>Parent feedback:</b> Parents highly praise the friendly environment, high standards of learning and creativity development.</div>
+        </article>
+
+        <article class="card">
+          <div class="campus-icon">📚</div>
+          <h3>Fair Haven Upper School</h3>
+          <div class="type">General Education School</div>
+          <p>A Fair Haven campus at Plot 13630, providing a weekday learning environment for school-age learners.</p>
+          <ul class="details">
+            <li>📍 <span><b>Address:</b> Plot 13630, Chingola</span></li>
+            <li>📞 <span><b>Phone:</b> <a href="tel:+260761299991">+260 76 1299991</a></span></li>
+          </ul>
+          <div class="hours"><b>Opening Hours</b><br>Monday–Friday, 7:00 AM–5:00 PM<br>Closed on weekends</div>
+          <a class="btn btn-outline map-btn" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=Fair+Haven+Upper+School+Plot+13630+Chingola">📍 Open in Maps</a>
+          <a class="btn btn-primary" href="tel:+260761299991">Call Upper School</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="gallery">
+    <div class="container">
+      <div class="section-head">
+        <h2>Life at Fair Haven</h2>
+        <p>See the Fair Haven community in action — learning, activities, sports and school life.</p>
+      </div>
+      <div class="real-gallery">
+        <figure>
+          <img src="school-community.jpeg" alt="Fair Haven school community">
+          <figcaption>Our School Community</figcaption>
+        </figure>
+        <figure>
+          <img src="nursery.jpeg" alt="Fair Haven Nursery School learners">
+          <figcaption>Early Learning</figcaption>
+        </figure>
+        <figure>
+          <img src="sports.jpeg" alt="Fair Haven learners during sports">
+          <figcaption>Sports & Fitness</figcaption>
+        </figure>
+        <figure>
+          <img src="activities.jpeg" alt="Fair Haven learners taking part in activities">
+          <figcaption>Student Activities</figcaption>
+        </figure>
+        <figure>
+          <img src="logo.jpeg" alt="Fair Haven School logo" style="object-fit:contain;background:#fff;padding:25px">
+          <figcaption>Fair Haven School</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="admissions" class="about">
+    <div class="container">
+      <div class="section-head">
+        <h2>Admissions</h2>
+        <p>Thinking about joining Fair Haven Schools? Contact the relevant campus for current enrollment information.</p>
+      </div>
+      <div class="admissions">
+        <div class="step"><div class="step-num">1</div><div><h3>Choose a campus</h3><p>Select Fair Haven Nursery School on 12th Street or Fair Haven Upper School at Plot 13630.</p></div></div>
+        <div class="step"><div class="step-num">2</div><div><h3>Contact the school</h3><p>Call the campus directly to ask about available places, grade levels, fees and requirements.</p></div></div>
+        <div class="step"><div class="step-num">3</div><div><h3>Get the requirements</h3><p>The school can provide the latest enrollment documents and any information families need.</p></div></div>
+        <div class="step"><div class="step-num">4</div><div><h3>Visit the campus</h3><p>Arrange a visit with the school so you can learn more about the learning environment.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="container">
+      <div class="section-head">
+        <h2>Why Fair Haven?</h2>
+        <p>A school community focused on creating a supportive environment where learners can grow.</p>
+      </div>
+      <div class="about-grid">
+        <div class="feature">
+          <h3>🌟 Friendly Environment</h3>
+          <p>Our Nursery School is praised by parents for its welcoming and friendly learning environment.</p>
+        </div>
+        <div class="feature">
+          <h3>📖 High Standards of Learning</h3>
+          <p>Fair Haven aims to provide a strong educational foundation for learners at different stages.</p>
+        </div>
+        <div class="feature">
+          <h3>🎨 Creativity & Development</h3>
+          <p>Early childhood creativity and development are highlighted as important parts of the Nursery School experience.</p>
+        </div>
+        <div class="feature">
+          <h3>🏫 Two Convenient Campuses</h3>
+          <p>Families can find Fair Haven education at the Nursery School on 12th Street and the Upper School at Plot 13630.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="cta">
+        <div>
+          <h2>Interested in Fair Haven Schools?</h2>
+          <p>Contact the appropriate campus directly for enrollment requirements, fees and grade-level information.</p>
+        </div>
+        <div class="actions">
+          <a class="btn btn-primary" href="tel:+260760934343">Nursery: 076 0934343</a>
+          <a class="btn btn-outline" href="tel:+260761299991">Upper: 076 1299991</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container footer-grid">
+    <div>
+      <div class="footer-brand">Fair Haven Schools</div>
+      <div class="small">Chingola, Zambia • Nursery & Upper School</div>
+    </div>
+    <div class="small">© 2026 Fair Haven Schools. All rights reserved.</div>
+  </div>
+</footer>
+</body>
+</html>
